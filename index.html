@@ -3,17 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TodoList</title>
+    <title>My Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Simple Todo List</h1>
-<p>Welcome to this todo list. Double click to edit the todo</p>
-    <!-- Input and button to add new todos  -->
-     <input type="text" id="todo-input" placeholder="Enter a todo and press Add or Enter">
+    <div class="background-gradient"></div>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>✓ My Tasks</h1>
+                    <p>Stay organized and productive</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="total-count">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="completed-count">0</span>
+                        <span class="stat-label">Done</span>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-     <button id="add-btn">Add</button>
-     <ul id="todo-list"></ul>
-     <script src="script.js"></script>
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-container">
+                <input type="text" id="todo-input" placeholder="Add a new task..." class="todo-input">
+                <button id="add-btn" class="add-btn">Add Task</button>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <section class="filter-section">
+            <button class="filter-btn active" data-filter="all">All Tasks</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <!-- Todo List -->
+        <section class="todo-section">
+            <ul id="todo-list" class="todo-list"></ul>
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">📝</div>
+                <p>No tasks yet. Add one to get started!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
